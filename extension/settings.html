@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mirage | Settings</title><link rel="stylesheet" href="ui.css">
+<body><header><div class="row wrap"><div class="brand"><img src="icon.svg" alt="">Mirage</div><button class="soft" id="lock">Lock all sites</button></div></header>
+<main class="wrap">
+<h1>Privacy screens</h1>
+<p>Mirage covers selected sites with a simulated error page. Unlock one tab at a time. Closing the tab locks it again.</p>
+<p id="warning" role="alert" hidden></p>
+<div class="grid">
+<section class="card sites"><div class="row"><h2>Websites</h2><span id="count"></span></div>
+<form class="row" id="add"><input id="domain" placeholder="example.com or URL" aria-label="New website" required><button>Add</button></form>
+<p class="minor">Includes subdomains. The most specific rule wins.</p>
+<div id="list"></div>
+<div id="suggestions"><h3>Quick add</h3><div class="chips"></div></div></section>
+<div>
+<section class="card" id="empty"><h2>Add your first website</h2><p>Choose a suggested site or enter a domain. You can preview each screen before granting access.</p></section>
+<section class="card" id="editor" hidden><div class="row"><h2 id="selected"></h2><button id="remove" class="link">Remove</button></div>
+<h3>Screen template</h3><div class="previews"></div>
+<div class="row fields"><label>Unlock gesture<select id="gesture"></select></label><label>Access after gesture<select id="access"><option value="password">Ask for password</option><option value="free">Gesture only</option></select></label></div>
+<p class="hint" id="hint"></p>
+<div class="row fields"><label>Maximum time unlocked<select id="limit"><option value="0">Until tab closes</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label><button id="preview" class="soft">Test this screen ↗</button></div>
+</section>
+<form class="card" id="security" autocomplete="off">
+<h2>Lock settings</h2>
+<label class="row">Lock all sites after computer inactivity<select id="minutes"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>
+<p class="minor" id="authnote"></p>
+<label id="current" hidden>Current Mirage password<input autocomplete="off" type="password" id="password"></label>
+<label id="clear" hidden><input type="checkbox" id="removePassword"> Remove password and settings protection</label>
+<div class="row fields" id="newfields"><label>New password<input type="password" id="next" autocomplete="new-password" placeholder="10+ characters" minlength="10"></label><label>Confirm password<input type="password" id="repeat" autocomplete="new-password"></label></div>
+</form></div></div>
+<p class="minor">Saving locks open tabs on selected sites. Firefox may ask for site access. Settings stay in this Firefox profile. Anyone who can disable the extension can bypass the screens.</p>
+</main>
+<footer><div class="row wrap"><span id="status" role="status">No changes</span><button class="soft" id="undo">Discard</button><button form="security" id="save" disabled>Save and lock</button></div></footer>
+<script src="domains.js"></script><script src="settings.js"></script></body></html>
