@@ -1,0 +1,15 @@
+{
+  "summary": {
+    "en-US": "Per-site privacy screens for Firefox. Cover selected sites with simulated error pages and unlock individual tabs."
+  },
+  "description": {
+    "en-US": "Mirage shows a locally simulated HTTP 502, 503 or 504 page on websites you choose. The diagnostics are fictional. Reveal a tab with a configurable gesture on UTC and optionally a local Mirage password. Preview gestures, limit access by time, and lock all covered sites from the toolbar. Only grant access to sites you want to cover. Local storage only, no telemetry. Designed for casual privacy. Anyone who can disable an add-on can bypass it."
+  },
+  "categories": [
+    "privacy-security"
+  ],
+  "version": {
+    "license": "MIT",
+    "approval_notes": "Open settings, add example.com, choose gesture only and save. Accept the optional permission. Navigate to example.com and triple-click UTC by the timestamp. The simulated screen is intentional. Use Test this screen to try the other gestures. No account required."
+  }
+}
