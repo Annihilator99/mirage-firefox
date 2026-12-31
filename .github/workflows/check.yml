@@ -1,0 +1,26 @@
+name: Check Mirage
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/core.test.cjs
+      - run: npx --yes web-ext@8 lint --source-dir extension
+      - uses: browser-actions/setup-firefox@v1
+        with:
+          firefox-version: latest
+      - run: python -m pip install 'selenium>=4.24,<5'
+      - run: python tests/firefox.py
+      - run: npx --yes web-ext@8 build --source-dir extension
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mirage-unsigned
+          path: web-ext-artifacts/*.zip
